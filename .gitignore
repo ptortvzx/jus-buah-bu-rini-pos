@@ -1,0 +1,26 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+
+# Environment & secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+.DS_Store
+Thumbs.db
+
+# Local UI kit reference & starter archives (tidak ikut di-push)
+stripe-ledgerline-ui-kit/
+*.zip
+INSTALL.md
