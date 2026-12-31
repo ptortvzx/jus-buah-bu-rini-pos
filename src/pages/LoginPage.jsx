@@ -6,6 +6,7 @@ import {
   EyeIcon,
   EyeOffIcon,
 } from '../components/Icons';
+import ThemeToggle from '../components/ThemeToggle';
 import { useAuth } from '../contexts/AuthContext';
 
 export default function LoginPage() {
@@ -53,8 +54,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas-soft px-4 py-12">
-      <div className="w-full max-w-[420px]">
+    <div className="flex min-h-dvh flex-col bg-canvas-soft px-4 py-6 sm:py-10">
+      <div className="mb-6 flex justify-end">
+        <ThemeToggle />
+      </div>
+      <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center">
         <div className="mb-8 flex flex-col items-center text-center">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-primary text-on-primary shadow-elevation-1">
             <BrandMarkIcon size={24} />
@@ -69,7 +73,7 @@ export default function LoginPage() {
 
         <section
           aria-labelledby="login-heading"
-          className="rounded-card border border-border-hairline bg-canvas p-7 shadow-elevation-2"
+          className="rounded-card border border-border-hairline bg-canvas p-5 shadow-elevation-2 sm:p-6"
         >
           <h2
             id="login-heading"
@@ -136,7 +140,7 @@ export default function LoginPage() {
                   disabled={submitting}
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
-                  className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-input text-text-muted transition-[color,background-color] duration-150 hover:bg-canvas-soft hover:text-text-primary disabled:hover:bg-transparent"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-input text-text-muted transition-[color,background-color] duration-150 hover:bg-canvas-soft hover:text-text-primary disabled:hover:bg-transparent"
                 >
                   {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
                 </button>
@@ -146,7 +150,7 @@ export default function LoginPage() {
             {displayedError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-compact border border-error-border bg-error-bg px-3 py-2.5 text-[13px] text-error-text"
+                className="flex items-start gap-2.5 rounded-compact border border-error-border bg-error-bg px-4 py-3 text-[13px] text-error-text"
               >
                 <AlertCircleIcon size={16} className="mt-0.5 shrink-0" />
                 <span>{displayedError}</span>

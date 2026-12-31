@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @layer base {
   html,
   body {
@@ -21,6 +23,7 @@
 
   button:disabled,
   input:disabled,
+  textarea:disabled,
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
@@ -52,5 +55,34 @@
   .money-tabular {
     font-feature-settings: "ss01", "tnum";
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt-print-area,
+  #receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  #receipt-print-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    background: var(--prim-base-white) !important;
+    color: var(--prim-base-black) !important;
+  }
+
+  .print-hide {
+    display: none !important;
   }
 }
